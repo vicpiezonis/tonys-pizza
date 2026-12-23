@@ -159,7 +159,7 @@ if (qs.get('order') && (qs.get('paid') || qs.get('request'))) {
   sessionStorage.removeItem('tonysCart');
   $('#app').innerHTML = `<div class="done"><h1>Thank you!</h1>
    <p>${qs.get('paid') ? 'Your payment went through and your catering order is in.' : 'Your catering request is in. Tony\'s will call you to confirm and take payment.'}</p>
-   <p>Order number <b>${id}</b>. A confirmation email is on its way.</p>
+   <p>Your order number is <b>${id}</b>. Keep it handy in case you need to make changes.</p>
    <p>Questions or changes? Call <a href="tel:+13525899001">352-589-9001</a>.</p>
    <p><a class="btn" href="/">Back to Tony's</a></p></div>`;
 } else {
@@ -280,6 +280,12 @@ async function submit(e) {
     const r = await fetch('/api/catering/order', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || 'Something went wrong.');
+    if (d.notify && /^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(d.notify.url)) {
+      await Promise.race([
+        fetch(d.notify.url, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(d.notify.data) }).catch(() => {}),
+        new Promise(r => setTimeout(r, 6000)),
+      ]);
+    }
     if (d.mode === 'pay' && d.url) { location.href = d.url; return; }
     location.href = `/catering.html?order=${encodeURIComponent(d.id)}&request=1`;
   } catch (err) { showErr(err.message); btn.disabled = false; btn.textContent = label; }
