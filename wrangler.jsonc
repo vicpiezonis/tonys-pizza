@@ -12,6 +12,7 @@
   ],
   // EDIT HERE: who gets catering alerts. Keys (Stripe, Resend, Twilio, ADMIN_PASSWORD) are Cloudflare secrets, never in this file.
   "vars": {
+    "FORMSPREE_URL": "https://formspree.io/f/mljnoole",
     "NOTIFY_EMAIL": "",
     "NOTIFY_PHONE": "",
     "FROM_EMAIL": ""

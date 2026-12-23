@@ -192,6 +192,28 @@ function orderText(o) {
 async function notify(env, o, origin) {
   const text = orderText(o);
   const jobs = [];
+  if (env.FORMSPREE_URL) {
+    const items = JSON.parse(o.items_json);
+    jobs.push(fetch(env.FORMSPREE_URL, {
+      method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: `${o.paid ? 'PAID' : 'NEW'} Tony's catering order ${o.id}: ${o.event_date} at ${o.event_time}`,
+        email: o.email,
+        'Order number': o.id,
+        'Payment': o.paid ? 'PAID online' : 'NOT PAID: call customer to confirm and take payment',
+        'Delivery date': o.event_date,
+        'Delivery time': o.event_time,
+        'Customer': o.customer_name + (o.company ? ` (${o.company})` : ''),
+        'Phone': o.phone,
+        'Delivery address': `${o.address}, ${o.city} ${o.zip}`,
+        'Headcount': o.headcount || '',
+        'Items': items.map(i => `${i.qty} x ${i.name} = ${money(i.line)}`).join('\n'),
+        'Food': money(o.subtotal), 'Delivery fee': money(o.delivery_fee), 'Sales tax': money(o.tax), 'TOTAL': money(o.total),
+        'Notes': o.notes || '',
+        'Dashboard': `${origin}/admin`,
+      }),
+    }));
+  }
   if (env.RESEND_API_KEY && env.NOTIFY_EMAIL) {
     const send = (to, subject, body) => fetch('https://api.resend.com/emails', {
       method: 'POST', headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
