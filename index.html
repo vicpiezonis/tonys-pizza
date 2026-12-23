@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tony's Pizza & Subs | Eustis, FL since 1976</title>
+<meta name="description" content="Tony's Pizza & Subs: authentic Italian pizza, subs, pasta and catering in Eustis, Florida since 1976. Order online or call 352-589-9001.">
+<link rel="icon" href="tonys-logo-plain.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8302e;--red-d:#9e1f1d;--maroon:#5e1412;--green:#4d5f25;--cream:#fbf6ec;--paper:#fffdf8;--ink:#231b17;--muted:#6b5f57;--line:#e8dfd0;--r:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.1;margin:0;letter-spacing:.01em}
+.script{font-family:Yellowtail,cursive;font-weight:400}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;height:88px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:76px;width:auto;display:block}
+.brand b{font-family:Oswald;font-size:24px;color:var(--red);letter-spacing:.04em;line-height:1}
+.brand small{display:block;font-family:Yellowtail;font-size:15px;color:var(--ink);letter-spacing:0}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:Oswald;font-size:17px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:12px 22px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--red-d);border-color:var(--red-d)}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.btn.ghost:hover{background:#fff;color:var(--red)}
+.btn.line{background:transparent;color:var(--red)}
+.btn.line:hover{background:var(--red);color:#fff}
+.call{font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap}
+.call span{color:var(--red)}
+/* hero */
+.hero{background:radial-gradient(circle at 80% 30%,#d93a35 0,var(--red) 35%,var(--red-d) 75%,#7d1715 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:18px;background:repeating-linear-gradient(90deg,#fff 0 18px,var(--red-d) 18px 36px);opacity:.9}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:84px}
+.hero .script{font-size:clamp(30px,4vw,44px);color:#ffe7c2}
+.hero h1{font-size:clamp(46px,7vw,88px);text-transform:uppercase;margin:6px 0 16px}
+.hero p{font-size:19px;max-width:520px;margin:0 0 28px;color:#fff3ec}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.logo-card{background:var(--paper);border-radius:22px;padding:30px 26px;box-shadow:0 24px 50px rgba(0,0,0,.3);transform:rotate(-2deg)}
+.logo-card img{width:100%;height:auto;display:block}
+/* info strip */
+.info{background:var(--paper);border-bottom:1px solid var(--line)}
+.info .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.info div{padding:22px 18px;border-left:1px solid var(--line)}
+.info div:first-child{border-left:0;padding-left:0}
+.info b{display:block;font-family:Oswald;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.info a{text-decoration:none}
+/* sections */
+section{padding:84px 0}
+.eyebrow{font-family:Oswald;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.sec-h{font-size:clamp(36px,5vw,56px);text-transform:uppercase}
+.lead{color:var(--muted);font-size:18px;max-width:640px;margin:12px 0 0}
+/* favorites */
+.favs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}
+.fav{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column}
+.fav .ic{width:56px;height:56px;margin-bottom:14px}
+.fav h3{font-size:24px}
+.fav p{color:var(--muted);margin:8px 0 14px;font-size:15px;flex:1}
+.fav .pr{font-family:Oswald;font-size:20px;color:var(--red)}
+/* menu */
+#menu{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.tabs{position:sticky;top:88px;z-index:10;background:var(--paper);display:flex;gap:8px;overflow-x:auto;padding:16px 0;margin-top:26px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.tabs a:hover,.tabs a.on{background:var(--red);border-color:var(--red);color:#fff}
+.cat{padding-top:44px}
+.cat>h3{font-size:34px;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:12px}
+.cat>h3::after{content:"";flex:1;height:2px;background:var(--line)}
+.cat .note{color:var(--muted);font-size:14px;margin:6px 0 0;font-style:italic}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:4px 48px;margin-top:18px}
+.it{padding:14px 0;border-bottom:1px dashed var(--line)}
+.it .top{display:flex;align-items:baseline;gap:10px}
+.it .nm{font-weight:700;font-size:17px}
+.it .dots{flex:1;border-bottom:2px dotted #d6cab6;transform:translateY(-4px)}
+.it .pr{font-family:Oswald;font-size:18px;color:var(--ink);white-space:nowrap}
+.it .ds{color:var(--muted);font-size:14.5px;margin-top:3px}
+.it .sz{font-size:13.5px;color:var(--ink);margin-top:4px;font-weight:600}
+.fav-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--red);color:#fff;border-radius:4px;padding:2px 6px;margin-left:6px;transform:translateY(-2px)}
+/* pizza board */
+.board{background:var(--green);color:#fff;border-radius:var(--r);padding:28px;margin-top:20px;display:grid;grid-template-columns:1.1fr 2fr;gap:28px}
+.board table{width:100%;border-collapse:collapse;font-size:15px}
+.board th{font-family:Oswald;font-weight:500;text-align:right;font-size:14px;letter-spacing:.04em;color:#e6edcf;padding:0 0 8px}
+.board th:first-child{text-align:left}
+.board td{padding:7px 0;border-top:1px solid rgba(255,255,255,.18);text-align:right}
+.board td:first-child{text-align:left;font-weight:700}
+.tops{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;font-size:14px}
+.tops h4{font-family:Oswald;font-weight:500;font-size:17px;margin:0 0 6px;letter-spacing:.03em}
+.tops p{margin:0;color:#eef3dd}
+.drinks{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:18px}
+.drinks h4{font-family:Oswald;font-weight:600;font-size:20px;margin:0 0 6px;color:var(--maroon)}
+.drinks p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.disclaim{font-size:13px;color:var(--muted);margin-top:40px}
+/* catering */
+.cater{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.cbox{background:var(--maroon);color:#fff;border-radius:var(--r);padding:34px}
+.cbox .script{font-size:34px;color:#ffd9a8}
+.cbox h2{font-size:44px;text-transform:uppercase;margin:4px 0 14px}
+.cbox p{color:#f2dcd6;margin:0 0 22px}
+.cbox .btn{background:#fff;color:var(--maroon);border-color:#fff}
+.ctab{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ctab th{font-family:Oswald;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:13px;text-align:right;padding:14px 18px;background:#f3ebdc;color:var(--maroon)}
+.ctab th:first-child{text-align:left}
+.ctab td{padding:12px 18px;border-top:1px solid var(--line);text-align:right;font-family:Oswald;font-size:17px}
+.ctab td:first-child{text-align:left;font-family:Inter;font-weight:600;font-size:15px}
+.ctab td small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.ctab tr.grp td{background:#faf4ea;font-family:Oswald;color:var(--red);font-size:15px;letter-spacing:.08em;text-transform:uppercase;text-align:left}
+/* story */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.year{font-family:Oswald;font-size:clamp(90px,14vw,170px);line-height:.9;color:var(--red);font-weight:700}
+.year span{display:block;font-family:Yellowtail;font-size:32px;color:var(--ink);font-weight:400;margin-top:10px}
+/* visit */
+#visit{background:var(--ink);color:#fff}
+#visit .lead{color:#cfc4b8}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.vc{background:#2f2621;border:1px solid #43372f;border-radius:var(--r);padding:26px}
+.vc h3{font-size:22px;color:#ffb3a8;text-transform:uppercase;margin-bottom:10px;letter-spacing:.04em}
+.vc p{margin:0 0 4px}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:4px 18px}
+.hrs .closed{color:#ffb3a8}
+.vc .btn{margin-top:16px}
+.socials{display:inline-flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.socials a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;text-decoration:none}
+.socials a:hover{background:var(--red-d)}
+.socials svg{width:19px;height:19px;fill:currentColor}
+.hsoc{margin-top:0}.hsoc a{width:32px;height:32px}.hsoc svg{width:16px;height:16px}
+.fright{display:inline-flex;align-items:center;gap:16px}.fright .socials{margin-top:0}
+@media (max-width:900px){.hsoc{display:none}}
+footer{background:#1a1411;color:#b9ad9f;padding:26px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.flogo{height:64px;width:auto;background:var(--paper);border-radius:10px;padding:6px 10px}
+footer a{color:#fff}
+.mob{display:none}
+@media (max-width:900px){
+ nav,.call{display:none}
+ .hd .btn{margin-left:auto;padding:10px 16px;font-size:15px}
+ .hero .wrap,.cater,.story,.board{grid-template-columns:1fr}
+ .logo-card{max-width:420px}
+ .info .wrap{grid-template-columns:1fr 1fr}
+ .info div{border-left:0;padding-left:0}
+ .favs{grid-template-columns:1fr 1fr}
+ .items,.drinks,.vgrid{grid-template-columns:1fr}
+ .tops{grid-template-columns:1fr 1fr}
+ .mob{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);padding:10px;gap:10px}
+ .mob .btn{flex:1}
+ body{padding-bottom:70px}
+}
+@media (max-width:520px){.favs{grid-template-columns:1fr}}
+</style>
+</head>
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="slice" viewBox="0 0 64 64">
+   <path d="M6 14 Q32 2 58 14 L32 60 Z" fill="#f2c46b" stroke="#231b17" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M6 14 Q32 2 58 14 L55 19 Q32 8 9 19 Z" fill="#c98a3d"/>
+   <circle cx="26" cy="24" r="5" fill="#c8302e"/><circle cx="39" cy="27" r="4.5" fill="#c8302e"/><circle cx="32" cy="40" r="4" fill="#c8302e"/>
+   <path d="M20 31 l3 2M42 37 l-2 3" stroke="#4d5f25" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+ </defs>
+</svg>
+
+<header>
+ <div class="wrap hd">
+  <a class="brand" href="#top" aria-label="Tony's Pizza & Subs, home"><img src="tonys-logo.svg" alt="Tony's Pizza, Authentic Italian Food" height="76"></a>
+  <nav aria-label="Main">
+   <a href="#menu">Menu</a><a href="#catering">Catering</a><a href="#story">Our story</a><a href="#visit">Hours &amp; location</a>
+  </nav>
+  <span class="socials hsoc" data-socials></span>
+  <a class="call" href="tel:+13525899001">Pickup: <span>352-589-9001</span></a>
+  <a class="btn order" href="#" target="_blank" rel="noopener">Order online</a>
+ </div>
+</header>
+
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <div class="script">A Eustis tradition since 1976</div>
+   <h1>Real Italian pizza, made fresh</h1>
+   <p>Hand-tossed pizzas, oven-baked subs, house-made pasta and Tony's famous garlic rolls. Dine in, take out or let us cater your next event.</p>
+   <div class="cta">
+    <a class="btn ghost order" href="#" target="_blank" rel="noopener" style="background:#fff;color:var(--red)">Order online</a>
+    <a class="btn ghost" href="#menu">View menu</a>
+   </div>
+  </div>
+  <div class="logo-card"><img src="tonys-logo.svg" alt="Tony's Pizza, Authentic Italian Food. A Eustis tradition since 1976"></div>
+ </div>
+</div>
+
+<div class="info">
+ <div class="wrap">
+  <div><b>Call for pickup</b><a href="tel:+13525899001">352-589-9001</a></div>
+  <div><b>Find us</b><a href="https://www.google.com/maps/search/?api=1&query=Tony%27s+Pizza+%26+Subs+2760+E+Orange+Ave+Eustis+FL+32726" target="_blank" rel="noopener">2760 East Orange Ave, Eustis</a></div>
+  <div><b>Open</b>Mon–Sat 11 am – 8:30 pm</div>
+  <div><b>Lunch specials</b>Daily 11 am – 3 pm</div>
+ </div>
+</div>
+
+<section id="favorites">
+ <div class="wrap">
+  <div class="eyebrow">House favorites</div>
+  <h2 class="sec-h">What Eustis orders</h2>
+  <div class="favs" id="favs"></div>
+ </div>
+</section>
+
+<section id="menu">
+ <div class="wrap">
+  <div class="mhead">
+   <div>
+    <div class="eyebrow">Dine in · Take out</div>
+    <h2 class="sec-h">Our menu</h2>
+   </div>
+   <a class="btn line order" href="#" target="_blank" rel="noopener">Order online</a>
+  </div>
+  <div class="tabs" id="tabs" role="navigation" aria-label="Menu categories"></div>
+  <div id="cats"></div>
+  <div class="cat" id="drinks">
+   <h3>Beverages</h3>
+   <div class="drinks">
+    <div><h4>Soft drinks</h4><p>Coke, Diet Coke, Coke Zero, Sprite, Ginger Ale, Mr. Pibb, Pink Lemonade, Fruit Punch, Tony's Iced Tea (sweet or unsweet), coffee, hot tea</p></div>
+    <div><h4>Beer</h4><p><b>Domestic:</b> Bud, Bud Light, Michelob Ultra, Coors Light, Miller Lite<br><b>Imported:</b> Corona, Heineken, Peroni<br><b>Draft:</b> Bud Light, Michelob Light, Coors Light, Yuengling</p></div>
+    <div><h4>Wine</h4><p><b>House:</b> by the glass, half or full carafe: Cabernet Sauvignon, Chardonnay, White Zinfandel<br><b>White:</b> Pinot Grigio, Moscato<br><b>Red:</b> Merlot, Pinot Noir, Chianti, Sangue di Guida</p></div>
+   </div>
+  </div>
+  <p class="disclaim">Prices and availability may vary and are subject to change; ask your team member for current prices. Consumer advisory: eating raw or undercooked meat, poultry or seafood may raise your risk of foodborne illness. Before ordering, tell your server if anyone in your party has a food allergy. 2,000 calories a day is used for general nutrition advice, but calorie needs vary.</p>
+ </div>
+</section>
+
+<section id="catering">
+ <div class="wrap cater">
+  <div class="cbox">
+   <div class="script">Feeding a crowd?</div>
+   <h2>Tony's catering</h2>
+   <p>Office lunches, team parties, birthdays and family get-togethers. Half and full trays of Tony's pasta and salads, pizzas by the size, garlic rolls by the dozen and whole cakes that serve 10 to 12.</p>
+   <a class="btn" href="tel:+13525899001">Call to order catering</a>
+  </div>
+  <table class="ctab" id="ctab" aria-label="Catering prices, half tray and full tray">
+   <thead><tr><th>Item</th><th>Half tray</th><th>Full tray</th></tr></thead>
+   <tbody></tbody>
+  </table>
+ </div>
+</section>
+
+<section id="story">
+ <div class="wrap story">
+  <div><img src="tonys-logo-plain.svg" alt="Tony's Pizza logo" style="width:100%;max-width:460px;height:auto;display:block;margin-bottom:10px"><div class="year" style="font-size:clamp(70px,10vw,120px)">Since 1976</div></div>
+  <div>
+   <div class="eyebrow">Our story</div>
+   <h2 class="sec-h">Nearly 50 years on East Orange Ave</h2>
+   <p class="lead">Tony's has been serving Eustis since 1976, and our mission hasn't changed: great Italian food and the highest level of customer satisfaction. From the dough we twist into garlic rolls to our made-from-scratch dressings and meat sauce, we'll do everything we can to make your visit a good one. We hope to see you again soon.</p>
+  </div>
+ </div>
+</section>
+
+<section id="visit">
+ <div class="wrap">
+  <div class="eyebrow" style="color:#ffb3a8">Visit us</div>
+  <h2 class="sec-h">Hours &amp; location</h2>
+  <p class="lead">On East SR 44 in Eustis. Dine in with us, or call ahead and we'll have your order ready.</p>
+  <div class="vgrid">
+   <div class="vc"><h3>Address</h3><p>2760 East Orange Ave</p><p>Eustis, FL 32726</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Tony%27s+Pizza+%26+Subs+2760+E+Orange+Ave+Eustis+FL+32726" target="_blank" rel="noopener">Get directions</a></div>
+   <div class="vc"><h3>Hours</h3><div class="hrs"><span>Mon–Thu</span><span>11:00 am – 8:30 pm</span><span>Friday</span><span>11:00 am – 8:30 pm</span><span>Saturday</span><span>11:00 am – 8:30 pm</span><span>Sunday</span><span class="closed">Closed</span></div></div>
+   <div class="vc"><h3>Follow &amp; order</h3><p>Call for pickup: <a href="tel:+13525899001">352-589-9001</a></p><div class="socials" data-socials></div><a class="btn order" href="#" target="_blank" rel="noopener">Order online</a></div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <img src="tonys-logo-plain.svg" alt="Tony's Pizza" class="flogo">
+  <span>© Tony's Pizza &amp; Subs · 2760 East Orange Ave, Eustis, FL 32726</span>
+  <span class="fright"><a href="tel:+13525899001">352-589-9001</a><span class="socials" data-socials></span></span>
+ </div>
+</footer>
+
+<div class="mob">
+ <a class="btn line" href="tel:+13525899001">Call</a>
+ <a class="btn order" href="#" target="_blank" rel="noopener">Order online</a>
+</div>
+
+<script>
+// ===== EDIT HERE: online ordering link (swap in ActiveMenus when ready) =====
+const ORDER_URL = 'https://tonyspizzaandsubs.hungerrush.com/Account/LogOn';
+document.querySelectorAll('a.order').forEach(a => a.href = ORDER_URL);
+// ===== EDIT HERE: social links. Leave a link empty ('') to hide that icon. =====
+const SOCIALS = [
+ ['Facebook','https://www.facebook.com/TonysPizzaAndSubs'],
+ ['Instagram',''],
+ ['TikTok',''],
+ ['Google reviews','https://www.google.com/maps/search/?api=1&query=Tony%27s+Pizza+%26+Subs+2760+E+Orange+Ave+Eustis+FL+32726']
+];
+const SICON = {
+ 'Facebook':'<path d="M14 8V6.2c0-.8.5-1.2 1.2-1.2H17V2h-2.6C11.6 2 11 4 11 5.8V8H9v3h2v11h3V11h2.6l.4-3Z"/>',
+ 'Instagram':'<path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm5-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2ZM12 3c2.4 0 2.7 0 3.7.1 2.5.1 3.6 1.3 3.7 3.7.1 1 .1 1.3.1 3.7v3c0 2.4 0 2.7-.1 3.7-.1 2.4-1.2 3.6-3.7 3.7-1 .1-1.3.1-3.7.1s-2.7 0-3.7-.1c-2.5-.1-3.6-1.3-3.7-3.7C4.5 16.2 4.5 15.9 4.5 13.5v-3c0-2.4 0-2.7.1-3.7.1-2.4 1.2-3.6 3.7-3.7 1-.1 1.3-.1 3.7-.1Z"/>',
+ 'TikTok':'<path d="M16.6 3c.4 2 1.7 3.4 3.9 3.6v3a7 7 0 0 1-3.9-1.2v6.3a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.1a2.8 2.8 0 1 0 1.9 2.6V3h3Z"/>',
+ 'Uber Eats':'<path d="M4 4h4v8a2 2 0 0 0 4 0V4h4v8a6 6 0 0 1-12 0V4Zm14 0h2v16h-2z"/>',
+ 'Google reviews':'<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/>'
+};
+document.querySelectorAll('[data-socials]').forEach(el => el.innerHTML = SOCIALS.filter(s=>s[1]).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}"><svg viewBox="0 0 24 24" aria-hidden="true">${SICON[n]||''}</svg></a>`).join(''));
+
+
+// ===== EDIT HERE: the 4 house favorites at the top =====
+const FAVS = [
+ ['Tony\'s Garlic Rolls','Fresh dough, twisted, baked and topped with garlic and oil. A Tony\'s must.','From $0.89'],
+ ['Fried "P" Lover\'s Pizza','A cheese pizza loaded with double the amount of crunchy fried pepperoni.','From $16.99'],
+ ['The Riga Tony','Italian sausage and meatballs tossed in our house-made meat sauce.','$15.99'],
+ ['Club Royale','Turkey, ham, applewood-smoked bacon, cheddar and provolone with honey mustard on ciabatta.','$11.99']
+];
+const ICONS = ['<svg class="ic" viewBox="0 0 64 64"><path d="M12 40c4-14 14-22 20-22s16 8 20 22c-6 6-34 6-40 0Z" fill="#f2c46b" stroke="#231b17" stroke-width="3"/><path d="M22 34c3-6 7-9 10-9M42 34c-3-6-7-9-10-9" stroke="#c98a3d" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="28" cy="30" r="2" fill="#4d5f25"/><circle cx="37" cy="33" r="2" fill="#4d5f25"/></svg>',
+ '<svg class="ic"><use href="#slice"/></svg>',
+ '<svg class="ic" viewBox="0 0 64 64"><path d="M8 30h48c0 14-10 24-24 24S8 44 8 30Z" fill="#fff" stroke="#231b17" stroke-width="3"/><path d="M14 30c2-8 10-12 18-12s16 4 18 12" fill="#c8302e"/><circle cx="24" cy="24" r="5" fill="#7d1715"/><circle cx="38" cy="22" r="5" fill="#7d1715"/></svg>',
+ '<svg class="ic" viewBox="0 0 64 64"><rect x="6" y="20" width="52" height="12" rx="6" fill="#c98a3d" stroke="#231b17" stroke-width="3"/><path d="M8 34h48" stroke="#4d5f25" stroke-width="5" stroke-linecap="round"/><path d="M8 39h48" stroke="#c8302e" stroke-width="4" stroke-linecap="round"/><rect x="6" y="42" width="52" height="10" rx="5" fill="#c98a3d" stroke="#231b17" stroke-width="3"/></svg>'];
+document.getElementById('favs').innerHTML = FAVS.map((f,i)=>`<div class="fav">${ICONS[i]}<h3>${f[0]}</h3><p>${f[1]}</p><div class="pr">${f[2]}</div></div>`).join('');
+
+// ===== EDIT HERE: full menu. Each item: [name, description, price, favorite (1 = show tag), sizes] =====
+const MENU = [
+ {id:'apps', t:'Appetizers & sides', items:[
+  ['Ten Tony Wings','Served with bleu cheese or ranch and celery, tossed in mild, hot, BBQ, teriyaki, honey mustard, garlic or sweet red chili','15.99'],
+  ['Boneless Wings','Served with bleu cheese or ranch and celery, tossed in your choice of sauce','11.99',1],
+  ['Almost Famous Fried Pepperoni','Crispy and crunchy, served with ranch to cool the heat','7.99',1],
+  ['Toasted Ravioli','Crunchy bites of fried ravioli, served with marinara','8.99'],
+  ['Mozzarella Cheese Sticks','Breaded mozzarella, fried golden brown, served with marinara','8.99'],
+  ["Tony's Garlic Rolls",'Fresh dough, twisted, baked and topped with garlic and oil','12 for 10.75 · 6 for 5.50 · 3 for 2.75 · 0.89 each',1],
+  ['Fried Pickles','Battered pickles fried golden brown, served with ranch','8.99'],
+  ['Beer Battered Onion Rings','Served with Texas petal sauce','8.99'],
+  ['Soup of the Day','','5.79'],
+  ['French Fries','','5.99'],
+  ['Sauces (8 oz)','Alfredo 3.99 · Marinara 2.99 · Ranch boat 3.99','']
+ ]},
+ {id:'salads', t:'Salads', note:'Traditional salads: one size 10.99 (Greek 12.99), side size 4.00–5.99. Add shrimp or eggplant 5.99 · mahi 6.99 · steak 5.99 · grilled chicken 4.99 · ham 1.00.', items:[
+  ["Tony's Fried Pepperoni Cobb",'Mixed greens with turkey, ham, fried pepperoni, croutons, eggs, diced tomatoes and bleu cheese crumbles, with ranch','14.99'],
+  ['Ranch Steak Salad','Tender sirloin over mixed greens, tomatoes, cucumbers, red onions, feta and bleu cheese, with ranch and a toasted cheesy pita','15.99'],
+  ['Blackened Mahi','Blackened mahi, mixed greens, diced tomatoes, bleu cheese crumbles, red onions and toasted walnuts','16.99'],
+  ['Coconut Crusted Chicken','Mixed greens with croutons, cheddar, tomatoes and cucumbers, with honey mustard and citrus vinaigrette','15.99',1],
+  ['Caesar','Romaine, croutons and shaved parmesan with Caesar dressing','10.99 · side 4.99'],
+  ['Antipasto','Garden salad with ham, capicola, salami and provolone, with Tony\'s house-made oil and vinegar','10.99 · side 5.99'],
+  ['Garden','Fresh garden salad with your choice of house-made dressing','10.99 · side 4.00'],
+  ['Greek','Garden salad with ham and feta, with Tony\'s house-made oil and vinegar','12.99 · side 5.99',1]
+ ]},
+ {id:'pizza', t:'Pizza', board:true, items:[
+  ['Fried "P" Lover\'s','A cheese pizza loaded with double the crunchy fried pepperoni','',0,'XL 22.49 · L 20.99 · M 18.99 · S 16.99'],
+  ['The Wild Green','Pesto base, grilled chicken, mushrooms, sautéed spinach, feta and jalapeños with a parmesan cheese crust','',1,'XL 24.99 · L 22.99'],
+  ['Deluxe','Pepperoni, sausage, bacon, ham, ground beef, mushrooms, peppers, onions and black olives','',0,'XL 24.99 · L 22.99 · M 19.99 · S 16.99'],
+  ["Tony Lover's",'Pepperoni, sausage, bacon, ham and ground beef','',0,'XL 24.99 · L 22.99 · M 20.99 · S 18.99'],
+  ['Bianca','Olive oil, fresh garlic, ricotta and mozzarella','',0,'XL 22.99 · L 20.99 · M 18.99 · S 16.99'],
+  ['Hawaiian','Cheese pizza with deluxe ham and sweet chunks of pineapple','',0,'XL 22.99 · L 20.99 · M 18.99 · S 16.99'],
+  ['Vegetarian','Mushrooms, peppers, onions, spinach, broccoli and black olives','',0,'XL 24.99 · L 22.99 · M 20.99 · S 18.99'],
+  ['Vesuvio','Fresh garlic, mozzarella, sliced tomatoes and herbs','',0,'XL 22.99 · L 20.99 · M 18.99 · S 16.99']
+ ]},
+ {id:'stromboli', t:'Strombolis & calzone', items:[
+  ['Chicken Alfredo Stromboli','Chicken and mozzarella rolled in pizza dough and oven-baked, served with alfredo sauce','15.99'],
+  ['Steak Stromboli','Tender sirloin steak and mozzarella rolled in pizza dough and oven-baked, served with marinara','15.99'],
+  ['Calzone','Italian turnover stuffed with mozzarella, ricotta, pepperoni, sausage and mushrooms','',1,'L 23.99 · M 21.99 · S 19.99']
+ ]},
+ {id:'subs', t:'Subs', note:'One size, oven-baked on an Italian sub roll. Add fries to any sub 5.99 · extra veggies 0.80 · extra cheese 0.80.', items:[
+  ['Jerk Chicken','Sautéed red onions, mushrooms, green peppers, pineapple, tomatoes, spinach and feta with pesto mayonnaise','10.99',1],
+  ['Cheese Steak','Served with onion and provolone','10.99'],
+  ['Italian Sausage Link','Onions, peppers, marinara and provolone','11.99'],
+  ['Steak Supreme','Onions, peppers, mushrooms, horseradish dijon and provolone','11.99',1],
+  ['Meatball','Topped with meat sauce and melted provolone','11.99'],
+  ['Chicken Parmesan','With marinara and provolone','11.99'],
+  ['Deluxe Deli Ham','Lettuce, tomatoes, onion, Tony\'s oil and vinegar and provolone','10.99'],
+  ['Deluxe Deli Turkey','Lettuce, tomatoes, onion, Tony\'s oil and vinegar and provolone','10.99'],
+  ['Deluxe Deli Roast Beef','Lettuce, tomatoes, onion, Tony\'s oil and vinegar and mozzarella','10.99'],
+  ['Italian Combination','Ham, salami, capicola, lettuce, tomatoes, onion, Tony\'s oil and vinegar and provolone','11.99'],
+  ['Mushroom Club','Ham, turkey, applewood bacon, sautéed red onions, mushrooms, lettuce, tomatoes, onion and provolone','10.99'],
+  ["Tony's Club",'Ham, turkey, roast beef, lettuce, tomatoes, onion, Tony\'s oil and vinegar and provolone','11.99',1],
+  ['Club Royale','Turkey, ham, applewood-smoked bacon, lettuce, tomato, cheddar and provolone with honey mustard on ciabatta','11.99',1]
+ ]},
+ {id:'pasta', t:'Pasta', note:'Substitute alfredo sauce 2.00 · meat sauce 0.80.', items:[
+  ['Classic Lasagna','Layers of pasta with meat sauce, ricotta, mozzarella and parmesan','15.99',1],
+  ['Baked Ziti with Meat Sauce','Ziti, ricotta, mozzarella and house-made meat sauce','12.99'],
+  ['Cheese Ravioli','Cheese-filled ravioli topped with marinara','12.99',1],
+  ['Spaghetti Chicken Parmigiana','Chicken parmesan, breaded and topped with marinara and mozzarella','16.99'],
+  ['Stuffed Shells','Filled with Italian cheeses, topped with marinara and oven-baked','13.99'],
+  ['Cajun Pasta','Penne in a creamy Cajun alfredo sauce. Add shrimp 5.99 or grilled chicken 4.99','13.99',1],
+  ['The Riga Tony',"Two of Tony's favorites: Italian sausage and meatballs tossed in our house-made meat sauce",'15.99',1],
+  ['Mushroom Ravioli','Mushroom-filled ravioli with sun-dried tomatoes and spinach in a tomato cream sauce','14.99'],
+  ['Lobster Ravioli','Ravioli stuffed with real lobster meat in a tomato cream sauce','18.99',1],
+  ['Build a Bowl of Pasta','Served with two garlic rolls and a garden salad. Choose penne, angel hair, fettuccine, spaghetti or rigatoni, then marinara, meat sauce (0.80), pomodoro or alfredo (2.00). Make it oven-baked 2.50','13.99']
+ ]},
+ {id:'flats', t:'Flatbreads', items:[
+  ['BBQ Flat','BBQ grilled chicken, applewood smoked bacon, mozzarella, cheddar, sautéed red onions and a BBQ drizzle','11.99'],
+  ['Greek Flatbread','Chicken and mozzarella topped with a chilled Greek salad, served with tzatziki for dipping','11.99',1],
+  ['The 44 Flat','Grilled chicken, feta, fresh garlic, spinach and mozzarella with a balsamic drizzle','11.99'],
+  ['Vesuvio Flat','Fresh basil, garlic, mozzarella, diced tomatoes and herbs','10.99']
+ ]},
+ {id:'lunch', t:'Lunch favorites', note:'Daily 11 am – 3 pm only. No substitutions.', items:[
+  ['Two Cheese Slices','Served with a large fountain drink','8.49'],
+  ['Cheese Slice & Salad','One slice and a side Greek salad','8.99'],
+  ['Cheese Slice','One slice of cheese pizza','3.99'],
+  ['1/2 Greek Flat','Served with soup or salad','9.99'],
+  ['Lunch Size Sub',"Tony's Club or Italian Combination with soup, garden salad or fries",'8.99'],
+  ['Pasta Favorites','Spaghetti with meatball, stuffed shells, the Riga Tony, baked ziti or cheese ravioli, with two garlic rolls and a garden salad','10.99',1]
+ ]},
+ {id:'kids', t:'Kids & desserts', note:'Kids menu for children 10 and under. Fresh-baked cookies daily, plus cakes, cheesecakes and brownies: ask your server for today\'s selections.', items:[
+  ['Macaroni and Cheese','Penne in a creamy cheese sauce','6.99'],
+  ['Pizza on a Pita','Cheese 5.99 · pepperoni 6.99',''],
+  ['Spaghetti and Meatball','Served with meat sauce','6.99'],
+  ['Chicken Bites','Breaded white meat chicken fried crispy, with french fries','7.99']
+ ]}
+];
+const tabs = document.getElementById('tabs');
+tabs.innerHTML = MENU.map(c=>`<a href="#${c.id}">${c.t}</a>`).join('') + '<a href="#drinks">Beverages</a>';
+const money = p => p && /^\d/.test(p) && !p.includes(' ') ? '$'+p : p;
+const board = `<div class="board"><table><thead><tr><th>Build your own</th><th>Cheese</th></tr></thead><tbody>
+ ${[['18" X-Large','15.49'],['16" Large','14.49'],['14" Medium','13.49'],['12" Small','12.49'],['10" Gluten-free','13.49'],['Slice','3.99']].map(r=>`<tr><td>${r[0]}</td><td>$${r[1]}</td></tr>`).join('')}
+ </tbody></table>
+ <div><table><thead><tr><th>Per topping</th><th>Premium</th><th>Deluxe</th><th>Top shelf</th></tr></thead><tbody>
+ ${[['X-Large','2.75','3.25','5.25'],['Large','2.25','2.75','4.75'],['Medium','2.00','2.50','3.75'],['Small','1.75','2.25','3.25'],['Slice','.50','.60','.70']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}
+ </tbody></table>
+ <div class="tops" style="margin-top:18px">
+  <div><h4>Premium</h4><p>Banana peppers, black olives, extra cheese, fresh garlic, green olives, green peppers, ground beef, ham, jalapeños, mushrooms, onions, pepperoni, sausage</p></div>
+  <div><h4>Deluxe</h4><p>Anchovies, bacon, broccoli, feta, fried pepperoni, pineapple, ricotta, roasted red peppers, spinach, sun-dried tomatoes, tomatoes</p></div>
+  <div><h4>Top shelf</h4><p>Eggplant, grilled chicken, meatballs, steak, buffalo chicken</p></div>
+ </div></div></div><h3 style="font-size:24px;margin-top:34px;color:var(--maroon)">Specialty pizzas</h3>`;
+document.getElementById('cats').innerHTML = MENU.map(c=>`<div class="cat" id="${c.id}"><h3>${c.t}</h3>${c.note?`<p class="note">${c.note}</p>`:''}${c.board?board:''}<div class="items">${c.items.map(([n,d,p,f,sz])=>`<div class="it"><div class="top"><span class="nm">${n}${f?'<span class="fav-tag">Favorite</span>':''}</span><span class="dots"></span><span class="pr">${p.includes('·')?'':money(p)}</span></div>${d?`<div class="ds">${d}</div>`:''}${sz?`<div class="sz">${sz}</div>`:''}${p.includes('·')?`<div class="sz">${p}</div>`:''}</div>`).join('')}</div></div>`).join('');
+
+// ===== EDIT HERE: catering table. One-item rows are group headings =====
+const CAT = [
+ ['Salads'],
+ ['Antipasto','60.00','90.00','Garden salad with ham, capicola, salami and provolone'],
+ ['Caesar','45.00','70.00','Add grilled chicken 15.00 / 30.00'],
+ ['Pasta'],
+ ['Spaghetti & Meat Sauce','55.00','75.00','With meatballs 65.00 / 90.00'],
+ ['Baked Ziti & Meat Sauce','60.00','100.00','Meat sauce, mozzarella and ricotta'],
+ ['Cheese Ravioli','55.00','100.00','Marinara, alfredo or meat sauce'],
+ ['Fettuccine Alfredo','60.00','105.00','Add grilled chicken 65.00 / 130.00'],
+ ['The Rigatony','65.00','100.00','Italian sausage and meatballs in meat sauce'],
+ ['Stuffed Shells','55.00','100.00','Marinara, alfredo or meat sauce'],
+ ['Extras & desserts'],
+ ["Tony's Garlic Rolls",'','','$11.00 per dozen'],
+ ['Sauce by the pint','','','Alfredo $8.50 · Marinara $7.50'],
+ ['Whole cakes','','','$92.00, serves 10–12: chocolate, red velvet, coconut cream, carrot, Florida orange, cheesecake'],
+ ['Tiramisu','','','$55.00']
+];
+document.querySelector('#ctab tbody').innerHTML = CAT.map(r=>r.length===1?`<tr class="grp"><td colspan="3">${r[0]}</td></tr>`:`<tr><td>${r[0]}${r[3]?`<small>${r[3]}</small>`:''}</td><td>${r[1]?'$'+r[1]:''}</td><td>${r[2]?'$'+r[2]:''}</td></tr>`).join('');
+</script>
+</body>
+</html>
