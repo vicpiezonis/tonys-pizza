@@ -49,8 +49,8 @@ nav a:hover{color:var(--red)}
 /* info strip */
 .info{background:var(--paper);border-bottom:1px solid var(--line)}
 .info .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.info div{padding:22px 18px;border-left:1px solid var(--line)}
-.info div:first-child{border-left:0;padding-left:0}
+.info .wrap>div{padding:22px 18px;border-left:1px solid var(--line)}
+.info .wrap>div:first-child{border-left:0;padding-left:0}
 .info b{display:block;font-family:Oswald;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
 .info a{text-decoration:none}
 /* sections */
@@ -145,7 +145,7 @@ footer a{color:#fff}
  .hero .wrap,.cater,.story,.board{grid-template-columns:1fr}
  .logo-card{max-width:420px}
  .info .wrap{grid-template-columns:1fr 1fr}
- .info div{border-left:0;padding-left:0}
+ .info .wrap>div{border-left:0;padding-left:0}
  .favs{grid-template-columns:1fr 1fr}
  .items,.drinks,.vgrid{grid-template-columns:1fr}
  .tops{grid-template-columns:1fr 1fr}
