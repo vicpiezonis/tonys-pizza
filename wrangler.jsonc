@@ -1,0 +1,5 @@
+{
+  "name": "tonys-pizza",
+  "compatibility_date": "2026-12-23",
+  "assets": { "directory": "./public" }
+}
