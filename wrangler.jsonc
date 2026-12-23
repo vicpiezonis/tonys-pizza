@@ -1,5 +1,20 @@
 {
   "name": "tonys-pizza",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-23",
-  "assets": { "directory": "./public" }
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/admin", "/admin/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tonys-catering", "database_id": "832d8426-a653-4ea0-9b75-949a406078d7", "migrations_dir": "migrations" }
+  ],
+  // EDIT HERE: who gets catering alerts. Keys (Stripe, Resend, Twilio, ADMIN_PASSWORD) are Cloudflare secrets, never in this file.
+  "vars": {
+    "NOTIFY_EMAIL": "",
+    "NOTIFY_PHONE": "",
+    "FROM_EMAIL": ""
+  },
+  "keep_vars": true
 }
